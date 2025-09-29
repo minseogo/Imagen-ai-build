@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Imagen 테스트</title>
+  <style>
+    body { font-family: Pretendard, sans-serif; background:#f5f6fa; padding:40px; }
+    .container { max-width:800px; margin:auto; background:#fff; border-radius:12px; padding:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    h1 { font-size:24px; text-align:center; margin-bottom:20px; }
+    textarea, input { width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px; }
+    button { background:#008ed4; color:#fff; padding:12px 20px; border:none; border-radius:8px; cursor:pointer; }
+    button:hover { background:#0074ad; }
+    .output { margin-top:20px; text-align:center; }
+    .output img { max-width:512px; margin-top:15px; border-radius:8px; border:1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Imagen API 테스트</h1>
+    <textarea id="prompt" placeholder="프롬프트 입력"></textarea>
+    <button onclick="generate()">이미지 생성</button>
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    async function generate() {
+      const prompt = document.getElementById("prompt").value;
+
+      const res = await fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+
+      const data = await res.json();
+      console.log(data);
+
+      if (data.imageBase64) {
+        document.getElementById("output").innerHTML = `
+          <p><b>프롬프트:</b> ${data.prompt}</p>
+          <img src="data:image/png;base64,${data.imageBase64}">
+          <p>저장된 파일명: ${data.savedFile}</p>
+        `;
+      } else {
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      }
+    }
+  </script>
+</body>
+</html>

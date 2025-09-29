@@ -1,0 +1,62 @@
+# 민감한 설정 파일들
+config/key.json
+.env
+.env.local
+.env.production
+.env.staging
+
+# 로그 파일들
+logs/
+*.log
+
+# 생성된 이미지 파일들
+logs/images/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+
+# PHP 관련
+vendor/
+composer.lock
+*.php~
+*.php.bak
+
+# IDE 및 에디터 파일들
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS 관련 파일들
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 임시 파일들
+*.tmp
+*.temp
+*.cache
+
+# 백업 파일들
+*.bak
+*.backup
+*.old
+
+# Node.js (만약 사용한다면)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 기타
+*.zip
+*.tar.gz
+*.rar
